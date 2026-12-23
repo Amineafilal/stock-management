@@ -212,9 +212,15 @@ export default function StockManagementApp() {
       .substring(0, 3)
       .toUpperCase()
       .replace(/[^A-Z]/g, "X")
-    const timestamp = Date.now().toString().slice(-3)
-    return `${categoryPrefix}-${namePrefix}-${timestamp}`
-  }, [])
+    const existingSKUs = new Set(inventory.map((item) => item.sku.toLowerCase()))
+    let number = 1
+    let sku = ""
+    do {
+      sku = `${categoryPrefix}-${namePrefix}-${String(number).padStart(3, "0")}`
+      number++
+    } while (existingSKUs.has(sku.toLowerCase()))
+    return sku
+  }, [inventory])
 
   // Validate product data
   const validateProduct = useCallback(
@@ -336,7 +342,12 @@ export default function StockManagementApp() {
 
   // Add new product
   const addProduct = useCallback(() => {
-    const errors = validateProduct(newProduct)
+    // An empty SKU is generated before validation, as the form promises
+    const productData = {
+      ...newProduct,
+      sku: newProduct.sku.trim() || generateSKU(newProduct.name, newProduct.category),
+    }
+    const errors = validateProduct(productData)
 
     if (errors.length > 0) {
       toast({
@@ -348,10 +359,9 @@ export default function StockManagementApp() {
     }
 
     const product: Product = {
-      ...newProduct,
+      ...productData,
       id: Date.now(),
       lastUpdated: new Date(),
-      sku: newProduct.sku || generateSKU(newProduct.name, newProduct.category),
     }
 
     setInventory((prev) => [...prev, product])

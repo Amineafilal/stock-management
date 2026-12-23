@@ -8,13 +8,14 @@ An inventory dashboard that shows stock levels, alerts and charts on one screen.
 - **Search and filter:** by product name, SKU or supplier, and by category
 - **Automatic alerts:** low stock, out of stock and overstock, based on each product's minimum and maximum levels
 - **Form validation:** required fields, valid stock limits and no duplicate SKUs
+- **Automatic SKU:** generated from the category and name when the field is left empty
 - **Charts:** sales trend, inventory by category and stock levels by product
 - **Export:** inventory, alerts or a full report as JSON
 - **Live update simulation:** quantities change every few seconds, and you can switch this off
 
 ## Tech stack
 
-Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, Radix UI components and Recharts.
+Next.js 15 (App Router), React 18, TypeScript, Tailwind CSS, Radix UI components and Recharts.
 
 ## Run it locally
 
